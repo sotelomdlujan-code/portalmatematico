@@ -1,0 +1,100 @@
+/* Tema de la Biblioteca: cartel de madera, pergaminos, botones verdes y pared con estantes.
+   Solo se aplica cuando la pestaña activa es la Biblioteca (body[data-tab=lib]). Para cambiar el fondo, reemplazá las imágenes img/lib-estante-izq.webp y img/lib-estante-der.webp. */
+
+/* ---- pared, estantes de los costados, zócalo y piso ---- */
+body[data-tab=lib] main{
+  padding-left:40px;padding-right:40px;padding-bottom:116px;
+  background-color:#5aaaa5;
+  background-image:
+    linear-gradient(#8a5524,#8a5524),
+    linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,0)),
+    conic-gradient(#7cc6be 25%,#58a7a0 0 50%,#7cc6be 0 75%,#58a7a0 0),
+    url(img/lib-estante-izq.webp),url(img/lib-estante-der.webp),
+    linear-gradient(#4d9a96,#62b3ad);
+  background-repeat:no-repeat,no-repeat,repeat-x,repeat-y,repeat-y,no-repeat;
+  background-size:100% 8px,100% 14px,88px 88px,64px auto,64px auto,100% 100%;
+  background-position:0 calc(100% - 88px),0 calc(100% - 88px),0 100%,0 0,100% 0,0 0;
+}
+@media (max-width:760px){body[data-tab=lib] main{padding-left:24px;padding-right:24px}}
+
+/* ---- cartel de madera con el título ---- */
+body[data-tab=lib] main .top{align-items:flex-start;gap:12px;margin-bottom:6px}
+body[data-tab=lib] main .top h2{position:relative;display:inline-block;margin:22px 0 12px 6px;padding:8px 28px 12px;border:4px solid #5a3414;border-radius:12px;
+  font:700 2.15rem/1.1 var(--fd);color:#4a2410;letter-spacing:.01em;text-shadow:0 2px 0 rgba(255,228,176,.75),0 0 2px rgba(255,228,176,.9);
+  background:repeating-linear-gradient(96deg,rgba(120,70,20,.09) 0 2px,transparent 2px 11px),linear-gradient(#f0c383,#dba25a);
+  box-shadow:inset 0 0 0 3px #f7dba7,inset 0 -7px 0 rgba(120,70,20,.22),0 5px 0 #3b2008,0 12px 16px rgba(0,0,0,.35)}
+body[data-tab=lib] main .top h2::before{content:"";position:absolute;left:22px;right:22px;top:-26px;height:22px;width:auto;border-radius:0;
+  background:linear-gradient(#5a3414,#5a3414) 0 0/5px 100% no-repeat,linear-gradient(#5a3414,#5a3414) 100% 0/5px 100% no-repeat}
+body[data-tab=lib] main .top h2::after{content:"";position:absolute;left:14px;right:14px;top:6px;height:2px;background:rgba(255,236,196,.55);border-radius:2px}
+@media (max-width:760px){body[data-tab=lib] main .top h2{font-size:1.75rem;padding:6px 22px 10px}}
+
+/* ---- pergaminos ---- */
+body[data-tab=lib] main .lead{max-width:none;margin:0 0 14px;padding:12px 18px;color:#3b2410;font:500 1.05rem/1.45 var(--fd);
+  background:linear-gradient(#fcf3da,#f3e0b0);border:3px solid #8a5524;border-radius:12px 24px 14px 12px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 4px 0 rgba(60,30,8,.4),0 10px 16px rgba(0,0,0,.25)}
+body[data-tab=lib] main .lb-note{margin:12px 0;padding:11px 16px;color:#2a5a12;font:600 1rem/1.4 var(--fd);
+  background:linear-gradient(#d3f293,#b2e06b);border:3px solid #4c8a27;border-radius:14px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 4px 0 #3f7a20,0 9px 14px rgba(0,0,0,.25)}
+body[data-tab=lib] main .empty{padding:26px 18px;color:#3b2410;background:linear-gradient(#fcf3da,#f3e0b0);border:3px solid #8a5524;border-radius:14px;box-shadow:0 4px 0 rgba(60,30,8,.4)}
+body[data-tab=lib] main .empty .big{font-family:var(--fd);color:#3b2410}
+
+/* ---- panel de búsqueda: pergamino con marco de madera ---- */
+body[data-tab=lib] main .lb-sbox,body[data-tab=lib] main .gd-box{color:#3b2410;background:linear-gradient(#fcf3da,#f4e3b8);border:7px solid #b8743a;border-radius:18px;
+  box-shadow:0 0 0 3px #4a2810,inset 0 0 0 3px #ebc88a,0 12px 20px rgba(0,0,0,.35)}
+body[data-tab=lib] main .gd-box:not(.lb-sbox){border-width:5px}
+body[data-tab=lib] main .lb-sbox label,body[data-tab=lib] main .lb-f label{color:#3a1c0b;font:700 1.12rem var(--fd)}
+body[data-tab=lib] main .lb-sbox input:not([type=checkbox]):not([type=radio]),body[data-tab=lib] main .lb-sbox select,body[data-tab=lib] main .lb-dd>summary{min-height:48px;color:#3b2512;background:#f5e7c8;
+  border:2.5px solid #7a4a1e;border-radius:16px;box-shadow:inset 0 2px 4px rgba(90,50,10,.16)}
+body[data-tab=lib] main .lb-sbox input::placeholder{color:#8d7a58}
+body[data-tab=lib] main .lb-sbox input:focus,body[data-tab=lib] main .lb-sbox select:focus,body[data-tab=lib] main .lb-dd[open]>summary{outline:none;border-color:#2f9a2d;box-shadow:0 0 0 3px rgba(47,154,45,.25)}
+body[data-tab=lib] main .lb-dd>summary::after{color:#4a2810}
+body[data-tab=lib] main .lb-dd-p{background:#fbf0d3;border:3px solid #7a4a1e;box-shadow:0 12px 32px rgba(40,20,5,.45)}
+body[data-tab=lib] main .lb-dd-i:hover{background:#f1dfb0}
+body[data-tab=lib] main .lb-more summary{color:#1f7a22;font:700 1.1rem var(--fd)}
+body[data-tab=lib] main .lb-more summary::marker{color:#2f9a2d}
+body[data-tab=lib] main .note{color:#5e4527}
+body[data-tab=lib] main .lb-bar{border:2px solid #5a3414;background:#f4e2b4}
+body[data-tab=lib] main .lb-bar i{background:linear-gradient(#63d04a,#2f9a2d)}
+
+/* ---- botones: verdes de caricatura; los "suaves" son de pergamino ---- */
+body[data-tab=lib] main .btn,body[data-tab=lib] main #sh-edit{min-height:46px;padding:8px 22px;color:#fff;font:600 1.08rem var(--fd);text-shadow:0 2px 0 rgba(20,70,20,.55);
+  background:linear-gradient(#66d34d,#2f9a2d);border:3px solid #1d5e1d;border-radius:16px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 4px 0 #17491a,0 8px 12px rgba(0,0,0,.28)}
+body[data-tab=lib] main .btn:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+body[data-tab=lib] main .btn:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 1px 0 #17491a}
+body[data-tab=lib] main .btn:disabled{opacity:.55;filter:grayscale(.4)}
+body[data-tab=lib] main .btn.soft:not(#sh-edit){color:#4a2810;text-shadow:none;background:linear-gradient(#fcf1d2,#eed79f);border-color:#7a4a1e;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 3px 0 #5a3414,0 6px 10px rgba(0,0,0,.2)}
+body[data-tab=lib] main .btn.del{color:#8a1d1d;text-shadow:none;background:linear-gradient(#ffe6e0,#f6bfb6);border-color:#8a1d1d;box-shadow:0 3px 0 #6b1414}
+body[data-tab=lib] main .ib{background:linear-gradient(#fcf1d2,#eed79f);border:2.5px solid #7a4a1e;border-radius:12px;box-shadow:0 3px 0 #5a3414}
+body[data-tab=lib] main .ib:hover{background:#fff4d4}
+
+/* ---- paneles de madera con barra de título en pergamino (Estantería y Documentos) ---- */
+body[data-tab=lib] main .lb-docsbox{margin:30px 0 8px;padding:0 16px 16px;border:5px solid #8a5524;border-radius:16px;
+  background:repeating-linear-gradient(90deg,#e6ab62 0 66px,#cf944c 66px 68px),#e6ab62;
+  box-shadow:0 0 0 3px #4a2810,inset 0 0 0 3px #f2c98d,0 12px 20px rgba(0,0,0,.35)}
+body[data-tab=lib] main .lb-docsbox>summary.lb-h{margin:-6px -20px 14px;padding:12px 18px;color:#3a1c0b;font:700 1.5rem var(--fd);
+  background:linear-gradient(#fcf3da,#f1dca8);border:3px solid #8a5524;border-radius:14px;box-shadow:0 4px 0 rgba(60,30,8,.4)}
+body[data-tab=lib] main .lb-docsbox>summary.lb-h::before{color:#2f9a2d}
+body[data-tab=lib] main .sh-box>.note,body[data-tab=lib] main .lb-docsbox>.note{margin:0 0 14px;padding:10px 14px;color:#3b2410;font:500 1rem/1.4 var(--fd);
+  background:linear-gradient(#fcf3da,#f3e0b0);border:3px solid #8a5524;border-radius:12px;box-shadow:0 3px 0 rgba(60,30,8,.35)}
+body[data-tab=lib] main .lb-doc,body[data-tab=lib] main .gd-item{color:#3b2410;background:linear-gradient(#fcf3da,#f4e3b8);border:3px solid #8a5524;border-radius:14px;box-shadow:0 3px 0 rgba(60,30,8,.4)}
+body[data-tab=lib] main .lb-meta,body[data-tab=lib] main .gd-item small{color:#7a6244}
+body[data-tab=lib] main .lb-res{color:#3b2410;background:linear-gradient(#fcf3da,#f4e3b8);border:3px solid #8a5524;border-left:8px solid #2f9a2d;box-shadow:0 3px 0 rgba(60,30,8,.4),0 8px 14px rgba(0,0,0,.2)}
+body[data-tab=lib] main .lb-snip{color:#3b2410}
+body[data-tab=lib] main .lb-snip mark,body[data-tab=lib] main .lb-full mark{background:#ffe27a;color:#5b3200}
+
+/* la estantería dentro del panel de madera */
+body[data-tab=lib] main .sh-grid{margin-top:4px}
+
+/* encabezado: el botón Agregar PDF queda al lado del cartel, también en el celular */
+body[data-tab=lib] main .top{flex-wrap:nowrap}
+body[data-tab=lib] main .top .tools{width:auto;flex:none;margin:18px 0 0 auto}
+body[data-tab=lib] main .top .tools .btn{width:auto;white-space:nowrap}
+@media (max-width:760px){body[data-tab=lib] main .top .tools .btn{padding:8px 14px;font-size:1rem}}
+body[data-tab=lib] main .lb-docsbox:not([open]){padding-bottom:10px}
+body[data-tab=lib] main .lb-docsbox:not([open])>summary.lb-h{margin-bottom:0}
+
+@media print{
+  main{padding-left:0!important;padding-right:0!important;padding-bottom:0!important;background:none!important}
+}
