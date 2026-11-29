@@ -353,7 +353,7 @@ function renderPicker(){
     <div class="pk"><select id="sp" aria-label="Escuela">${opts(spaces, spaceId, '— ninguna —')}</select><button class="ib" id="sp-a" title="Nueva escuela">＋</button><button class="ib" id="sp-e" title="Renombrar">✏️</button><button class="ib" id="sp-d" title="Borrar">🗑</button></div>
     <label>Curso</label>
     <div class="pk"><select id="cu" aria-label="Curso">${opts(cs, courseId, '— ninguno —')}</select><button class="ib" id="cu-a" title="Nuevo curso">＋</button><button class="ib" id="cu-e" title="Editar curso y clave">✏️</button><button class="ib" id="cu-d" title="Borrar">🗑</button></div>
-    <button class="btn soft lnk" id="lnk" ${courseId?'':'disabled'}>🔗 Link para alumnos</button>`;
+    <button class="btn soft lnk" id="lnk" ${courseId?'':'disabled'}><span class="ic" aria-hidden="true"></span>Link para alumnos</button>`;
   $('#sp').onchange = e => { spaceId = e.target.value; courseId = ''; syncSel(); };
   $('#cu').onchange = e => { courseId = e.target.value; syncSel(); };
   $('#sp-a').onclick = addSpace; $('#sp-e').onclick = renameSpace; $('#sp-d').onclick = delSpace;

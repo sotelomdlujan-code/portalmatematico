@@ -97,7 +97,7 @@ body[data-tab=materials],body[data-tab=lib],body[data-tab=guides]{--kc:var(--mat
 body[data-tab=tasks],body[data-tab=gen]{--kc:var(--tasks-ink);--kb:var(--tasks-bg);--kh:var(--tasks-hl);--kg:var(--tasks-grad)}
 body[data-tab=tutor]{--kc:var(--tutor-ink);--kb:var(--tutor-bg);--kh:var(--tutor-hl);--kg:var(--tutor-grad)}
 
-.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh;max-width:1160px;margin:auto}
+.app{display:grid;grid-template-columns:304px 1fr;min-height:100vh;max-width:1160px;margin:auto}
 
 /* Barra lateral estilo tablero de estudio */
 aside{
@@ -518,15 +518,18 @@ label.chk input{width:18px;height:18px;accent-color:var(--ac)}
 @media print{.lb-moreb{display:none!important}}
 </style>
 <link rel="stylesheet" href="biblioteca.css?v=1">
+<link rel="stylesheet" href="lateral.css?v=1">
 </head>
 <body>
 <div class="app">
 <aside>
-  <div class="brand"><h1>📐 Aula de Matemática</h1></div>
+  <div class="brand"><h1><span class="logo" aria-hidden="true"></span>Aula de Matemática</h1></div>
   <p class="role" id="role">&nbsp;</p>
-  <div id="picker" class="picker"></div>
-  <nav id="nav"></nav>
-  <div class="auth" id="auth"></div>
+  <div class="pnl">
+    <div id="picker" class="picker"></div>
+    <nav id="nav"></nav>
+    <div class="auth" id="auth"></div>
+  </div>
 </aside>
 <main id="main"><div class="empty"><div class="big">Cargando…</div></div></main>
 </div>
@@ -549,6 +552,6 @@ label.chk input{width:18px;height:18px;accent-color:var(--ac)}
 <script src="entregas.js?v=10"></script>
 <script src="consultas.js?v=9"></script>
 <script src="ambiente.js?v=6"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
